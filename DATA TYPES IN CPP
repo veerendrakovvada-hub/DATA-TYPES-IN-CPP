@@ -1,0 +1,69 @@
+struct Student {
+    int id;
+    char name[50];
+};
+#include <iostream>
+#include <string>
+using namespace std;
+
+// User-defined types
+struct Student {
+    int id;
+    char grade;
+    string name;
+};
+
+enum Color { RED, GREEN, BLUE };
+
+union Data {
+    int i;
+    float f;
+};
+
+typedef unsigned int uint;
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int main() {
+    // Fundamental types
+    int age = 20;
+    float height = 5.9f;
+    double weight = 65.5;
+    char initial = 'V';
+    bool isEnrolled = true;
+    wchar_t wideChar = L'Ω';
+
+    // Type modifiers
+    unsigned int points = 100;
+    long population = 1000000;
+    short temperature = -5;
+
+    // Derived types
+    int scores[3] = {85, 90, 95};       // Array
+    int* ptr = &age;                    // Pointer
+    int& ref = age;                     // Reference
+
+    // User-defined types
+    Student s1 = {101, 'A', "Veeru"};
+    Color favoriteColor = GREEN;
+    Data d;
+    d.i = 42;
+
+    uint rank = 1;                      // typedef alias
+
+    // Output
+    cout << "Student Name: " << s1.name << endl;
+    cout << "Age: " << age << ", Height: " << height << ", Weight: " << weight << endl;
+    cout << "Initial: " << initial << ", WideChar: " << wideChar << endl;
+    cout << "Points: " << points << ", Population: " << population << ", Temperature: " << temperature << endl;
+    cout << "Scores: " << scores[0] << ", " << scores[1] << ", " << scores[2] << endl;
+    cout << "Pointer to age: " << *ptr << ", Reference to age: " << ref << endl;
+    cout << "Favorite Color Enum: " << favoriteColor << endl;
+    cout << "Union Data (int): " << d.i << endl;
+    cout << "Typedef Rank: " << rank << endl;
+    cout << "Function add(5, 3): " << add(5, 3) << endl;
+
+    return 0;
+}
